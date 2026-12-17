@@ -26,6 +26,11 @@ import { fileURLToPath } from "node:url";
 const EXPECTED_WIDTH = 1024;
 const EXPECTED_HEIGHT = 1024;
 const MAX_BYTES = 1_048_576;
+// The competition gate reads exactly this filename from the output
+// directory, and the artwork ships beside this program under the same
+// name. Naming it once keeps the source lookup and the output write
+// from drifting apart if the name ever has to change.
+const ENTRY_FILENAME = "entry.png";
 
 // PNG files begin with this fixed 8-byte signature.
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -179,9 +184,9 @@ function checkPngHeader(bytes: Buffer): void {
 
 async function main(): Promise<void> {
   const here = dirname(fileURLToPath(import.meta.url));
-  const sourcePath = join(here, "entry.png");
+  const sourcePath = join(here, ENTRY_FILENAME);
   const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  const outputPath = join(outputDir, "entry.png");
+  const outputPath = join(outputDir, ENTRY_FILENAME);
 
   let source: Buffer;
   try {
